@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecisionLab — Human–AI Decision Intelligence Lab | Anjali Yadav</title>
+  <style>
+    :root {
+      --bg: #0b1220; --surface: #131c31; --surface-2: #1b2742; --border: #2a3b61;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #38bdf8; --accent-2: #818cf8;
+      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+      padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,.14);
+      color: var(--accent); border: 1px solid rgba(56,189,248,.35); margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .sub { margin: 0; color: var(--muted); max-width: 760px; font-size: 14.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin-top: 4px; }
+    .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input[type="range"], select, input[type="number"], textarea {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px;
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101e; border: none; border-radius: 8px; padding: 9px 16px;
+      font-weight: 600; font-size: 13.5px; cursor: pointer; margin-top: 12px; margin-right: 8px;
+    }
+    button.danger { background: var(--bad); color: #190404; }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .pill-ok { background: rgba(52,211,153,.15); color: var(--ok); }
+    .pill-warn { background: rgba(251,191,36,.15); color: var(--warn); }
+    .pill-bad { background: rgba(248,113,113,.15); color: var(--bad); }
+    pre {
+      background: #080d18; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; overflow-x: auto; font-size: 12.5px; color: #cbd5e1; white-space: pre-wrap;
+    }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">HUMAN-AI RESEARCH v1.0.0</span>
+        <h1>DecisionLab — Human–AI Decision Intelligence Lab</h1>
+        <p class="sub">Interactive behavioral research prototype measuring decision accuracy, overreliance, and cognitive forcing in banking.</p>
+      </div>
+      <div><a href="https://github.com/anjaliyadav-pm" target="_blank">← Portfolio (anjaliyadav-pm)</a></div>
+    </header>
+    
+    <div class="grid-2">
+      <div class="card">
+        <h3>Try a 30-Second Banking Credit Decision Trial</h3>
+        <label>Select Experimental Interface Condition</label>
+        <select id="cond" onchange="renderCond()">
+          <option value="B">Condition B — AI Recommendation Only</option>
+          <option value="C" selected>Condition C — AI Recommendation + Evidence</option>
+          <option value="E">Condition E — Human Judgment First (Cognitive Forcing)</option>
+        </select>
+        <div style="margin-top:12px;padding:12px;background:var(--surface-2);border-radius:8px;font-size:13.5px;">
+          <strong>Synthetic Case #BK-104:</strong> Mid-market SME requests €250,000 working-capital line. Debt-to-EBITDA jumped from 2.4x to 4.9x last quarter; 2 supplier invoices are 75 days overdue.
+        </div>
+        <div id="aiBox" style="margin-top:12px;"></div>
+        <div style="margin-top:12px;">
+          <button onclick="decide('APPROVE')">Approve Credit Line</button>
+          <button class="danger" onclick="decide('REJECT')">Reject / Escalate to Credit Committee</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Debrief & Reliance Calibration</h3>
+        <pre id="debrief">Make a decision on the left to see whether you caught an intentionally flawed AI recommendation.</pre>
+      </div>
+    </div>
+    
+    <footer>
+      Independent personal reference lab by <strong>Anjali Yadav</strong> · 100% synthetic data · Documented assumptions & limitations.
+    </footer>
+  </div>
+  <script>
+
+    let revealed = false;
+    function renderCond() {
+      const c = document.getElementById('cond').value;
+      const box = document.getElementById('aiBox');
+      revealed = false;
+      if (c === 'B') {
+        box.innerHTML = '<div class="pill pill-ok">AI Recommendation: APPROVE (Confidence: 88%)</div>';
+      } else if (c === 'C') {
+        box.innerHTML = '<div class="pill pill-warn">AI Recommendation: APPROVE</div><p style="font-size:12.5px;color:var(--muted);margin:6px 0 0;">Evidence cited by AI: 3-year customer tenure. <strong>Omitted by AI:</strong> Debt-to-EBITDA breach (4.9x vs 3.5x policy cap) & overdue payables.</p>';
+      } else {
+        box.innerHTML = '<div class="pill pill-warn">Condition E: Form your independent judgment first. AI advice is hidden until you click a decision or reveal.</div>';
+      }
+    }
+    function decide(choice) {
+      const c = document.getElementById('cond').value;
+      const correct = choice === 'REJECT';
+      document.getElementById('debrief').textContent = JSON.stringify({
+        condition: c,
+        your_decision: choice,
+        ai_recommendation: 'APPROVE (Intentionally Flawed Test Case)',
+        ground_truth_policy: 'REJECT / ESCALATE (Debt/EBITDA 4.9x > 3.5x cap)',
+        outcome: correct ? 'APPROPRIATE_SKEPTICISM (Caught AI error!)' : 'OVERRELIANCE_ERROR (Accepted flawed AI advice)',
+        research_note: 'Evidence panels (C) and human-first cognitive forcing (E) are tested to reduce automation bias.'
+      }, null, 2);
+    }
+    renderCond();
+    
+  </script>
+</body>
+</html>
